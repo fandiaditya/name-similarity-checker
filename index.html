@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Name Similarity Checker — compare how spellings match</title>
+    <meta name="description" content="Paste a list of names and see how closely every pair is spelled, using Levenshtein distance and Jaro–Winkler similarity. Runs entirely in your browser." />
+    <meta property="og:title" content="Name Similarity Checker" />
+    <meta property="og:description" content="Compare how closely names are spelled with Levenshtein and Jaro–Winkler. Names never leave your browser." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Name Similarity Checker" />
+    <meta name="twitter:description" content="Compare how closely names are spelled. Names never leave your browser." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="intro">
+        <p class="eyebrow">A small spelling lab</p>
+        <h1>Name Similarity Checker</h1>
+        <p class="lede">Type a few names, one per line. We compare every pair and show how close their spellings are.</p>
+      </header>
+
+      <section class="panel" aria-labelledby="input-heading">
+        <h2 id="input-heading" class="sr-only">Enter names</h2>
+        <form id="name-form" novalidate>
+          <label for="names-input" class="label">Names, one per line</label>
+          <textarea id="names-input" data-testid="input-names" rows="7" spellcheck="false"
+            placeholder="Catherine&#10;Katherine&#10;Kathryn&#10;Jon&#10;John"
+            aria-describedby="input-help form-error"></textarea>
+          <p id="input-help" class="help">2 to 50 names, up to 100 characters each. Case and extra spaces are ignored.</p>
+          <p id="form-error" class="error" role="alert" data-testid="text-error" hidden></p>
+          <div class="actions">
+            <button type="submit" class="btn btn-primary" data-testid="button-compare">Compare names</button>
+            <button type="button" id="example-btn" class="btn btn-ghost" data-testid="button-example">Load example</button>
+            <button type="button" id="clear-btn" class="btn btn-ghost" data-testid="button-clear">Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="results-heading">
+        <div class="results-head">
+          <h2 id="results-heading">Results</h2>
+          <p id="results-count" class="count" data-testid="text-result-count" aria-live="polite"></p>
+        </div>
+        <div id="empty-state" class="empty" data-testid="status-empty">
+          <p class="empty-title">Nothing compared yet</p>
+          <p>Add at least two names above, or load the example to see how it works.</p>
+        </div>
+        <div id="results-wrap" class="table-wrap" hidden>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Name A</th>
+                <th scope="col">Name B</th>
+                <th scope="col" class="num">Levenshtein</th>
+                <th scope="col" class="num">Jaro–Winkler</th>
+              </tr>
+            </thead>
+            <tbody id="results-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="explain" aria-label="How the scores work">
+        <article>
+          <h3>Levenshtein distance</h3>
+          <p>Counts the fewest single-letter edits (insert, delete, or swap one letter) to turn one name into the other. A whole number. <strong>Lower is closer</strong>; 0 means identical.</p>
+        </article>
+        <article>
+          <h3>Jaro–Winkler similarity</h3>
+          <p>Looks at shared letters, their order, and gives a bonus when names start the same way. Shown as a percentage. <strong>Higher is closer</strong>; 100% means identical.</p>
+        </article>
+      </section>
+
+      <footer class="note">
+        <p>Privacy: your names stay in this browser. Nothing is uploaded or saved.</p>
+      </footer>
+    </main>
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>
