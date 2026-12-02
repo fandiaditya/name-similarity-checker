@@ -4,6 +4,17 @@ A small learning project made with **HTML, CSS, and JavaScript**. Enter names
 (one per line) to compare every pair using Levenshtein distance and
 Jaro–Winkler similarity. No login, database, or API key is needed.
 
+## Use the app
+
+Open **https://fandiaditya.github.io/name-similarity-checker/** in any modern
+browser. No downloads, IDE, or installation are needed.
+
+Enter one name per line and select **Compare names**.
+
+The website is hosted on GitHub Pages from the `main` branch's root folder.
+Changes committed to that branch are published automatically; allow a few
+minutes for updates to appear. The repository and its source code are public.
+
 ## Run locally
 
 Install [Node.js](https://nodejs.org/) if it is not already installed.
